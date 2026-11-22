@@ -2,7 +2,7 @@
 
 **Effective Date:** July 12, 2026
 
-fuxem.xyz is a platform for sharing adult content by and for consenting adults. To maintain a safe and legal environment, we require all users to follow these minimal guidelines:
+fuxem.com is a platform for sharing adult content by and for consenting adults. To maintain a safe and legal environment, we require all users to follow these minimal guidelines:
 
 ## 1. Prohibited Content
 
@@ -30,4 +30,4 @@ fuxem.xyz is a platform for sharing adult content by and for consenting adults. 
 
 ## 5. Appeals
 
-- If your content is removed or your account is banned, you may appeal by contacting: [moderation@fuxem.xyz](mailto:moderation@fuxem.xyz)
+- If your content is removed or your account is banned, you may appeal by contacting: [moderation@fuxem.com](mailto:moderation@fuxem.com)

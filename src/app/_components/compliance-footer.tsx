@@ -7,23 +7,23 @@ export default function ComplianceFooter() {
       <p>Adults only. You must be over 18. Public viewing is available here; member actions require an account.</p>
       <p className="mt-3">
         Support{' '}
-        <a className="underline underline-offset-2 hover:text-stone-100" href="mailto:support@fuxem.xyz">
-          support@fuxem.xyz
+        <a className="underline underline-offset-2 hover:text-stone-100" href="mailto:support@fuxem.com">
+          support@fuxem.com
         </a>
         <span className="mx-2 text-stone-600">·</span>
         Privacy{' '}
-        <a className="underline underline-offset-2 hover:text-stone-100" href="mailto:privacy@fuxem.xyz">
-          privacy@fuxem.xyz
+        <a className="underline underline-offset-2 hover:text-stone-100" href="mailto:privacy@fuxem.com">
+          privacy@fuxem.com
         </a>
         <span className="mx-2 text-stone-600">·</span>
         Copyright{' '}
-        <a className="underline underline-offset-2 hover:text-stone-100" href="mailto:dmca@fuxem.xyz">
-          dmca@fuxem.xyz
+        <a className="underline underline-offset-2 hover:text-stone-100" href="mailto:dmca@fuxem.com">
+          dmca@fuxem.com
         </a>
         <span className="mx-2 text-stone-600">·</span>
         Compliance{' '}
-        <a className="underline underline-offset-2 hover:text-stone-100" href="mailto:compliance@fuxem.xyz">
-          compliance@fuxem.xyz
+        <a className="underline underline-offset-2 hover:text-stone-100" href="mailto:compliance@fuxem.com">
+          compliance@fuxem.com
         </a>
       </p>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

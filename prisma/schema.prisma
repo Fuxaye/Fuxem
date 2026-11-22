@@ -276,6 +276,19 @@ model Report {
   @@index([createdAt])
 }
 
+model PublicContentReport {
+  id           String   @id @default(cuid())
+  videoId      String?
+  videoTitle   String?
+  pageUrl      String?
+  reason       String
+  details      String?
+  contactEmail String?
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+}
+
 model AdminAuditLog {
   id            String   @id @default(cuid())
   actorUserId   String

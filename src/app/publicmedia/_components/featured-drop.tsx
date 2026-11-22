@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/card'
 
 import HostedVideoFrame from './hosted-video-frame'
 import MemberGateControls from './member-gate-controls'
+import PublicReportButton from './public-report-button'
 import type { MemberAction } from './public-media-types'
 import type { PublicMediaVideo } from '@/lib/types'
 
@@ -53,6 +54,7 @@ export default function FeaturedDrop({
               Watch
             </Button>
             <MemberGateControls isAuthenticated={isAuthenticated} onAction={onMemberAction} />
+            <PublicReportButton videoId={video.id} videoTitle={video.title} />
           </div>
         </div>
       </Card>

@@ -2,7 +2,7 @@
 
 **Effective Date:** July 12, 2026
 
-fuxem.xyz is committed to protecting your privacy. This policy explains what information we collect, how we use it, and your rights regarding your data.
+fuxem.com is committed to protecting your privacy. This policy explains what information we collect, how we use it, and your rights regarding your data.
 
 ## 1. Information We Collect
 
@@ -41,4 +41,4 @@ We do **not** collect real names, addresses, phone numbers, or other personal id
 
 ## 7. Contact
 
-For privacy questions or requests, email: [privacy@fuxem.xyz](mailto:privacy@fuxem.xyz)
+For privacy questions or requests, email: [privacy@fuxem.com](mailto:privacy@fuxem.com)

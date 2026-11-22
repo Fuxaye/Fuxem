@@ -6,6 +6,7 @@ import { X } from 'lucide-react'
 import type { PublicMediaVideo } from '@/lib/types'
 
 import HostedVideoFrame from './hosted-video-frame'
+import PublicReportButton from './public-report-button'
 
 type WatchDialogProps = {
   video: PublicMediaVideo | null
@@ -96,6 +97,7 @@ export default function WatchDialog({ video, onClose }: WatchDialogProps) {
         <div className="flex flex-col gap-1 border-t border-[var(--border-subtle)] px-4 py-3 text-sm sm:px-5">
           <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">Posted by {video.creator}</span>
           <span className="text-[var(--text-muted)]">Watching is public. Member interactions remain access-gated.</span>
+          <PublicReportButton videoId={video.id} videoTitle={video.title} />
         </div>
       </section>
     </div>

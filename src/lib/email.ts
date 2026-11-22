@@ -182,6 +182,44 @@ export function sendOnboardingWelcomeEmail(to: string, displayName: string, pers
   }).catch((err: unknown) => console.error('[sendOnboardingWelcomeEmail]', err))
 }
 
+export async function sendContentReportEmail(report: {
+  reason: string
+  videoTitle: string
+  videoId: string
+  pageUrl: string
+  details: string
+  contactEmail: string
+}) {
+  const to = process.env.COMPLIANCE_EMAIL || 'compliance@fuxem.com'
+  const escape = (value: string) =>
+    value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+
+  if (!mailIsConfigured()) {
+    if (process.env.NODE_ENV !== 'production') {
+      console.warn('[sendContentReportEmail] Email is not configured.', report)
+    }
+    return
+  }
+
+  await deliverEmail({
+    to,
+    subject: `Public content report — ${report.reason}`,
+    html: `
+      <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;background:#0d0a0b;color:#f5f5f4;border-radius:12px;">
+        <h2 style="color:#f9a8d4;margin-bottom:8px;">Public content report</h2>
+        <p style="color:#a8a29e;font-size:14px;">Reason: ${escape(report.reason)}</p>
+        <p style="color:#a8a29e;font-size:14px;">Video: ${escape(report.videoTitle)} (${escape(report.videoId)})</p>
+        <p style="color:#a8a29e;font-size:14px;">Page: ${escape(report.pageUrl)}</p>
+        <p style="color:#a8a29e;font-size:14px;">Contact: ${escape(report.contactEmail || 'not provided')}</p>
+        <p style="color:#d6d3d1;font-size:14px;white-space:pre-wrap;">${escape(report.details || 'No details')}</p>
+      </div>
+    `,
+  })
+}
+
 export async function sendCredentialResetEmail(to: string, firstName: string, token: string) {
   const base = getBaseUrl()
   const link = `${base}/reset?token=${token}`

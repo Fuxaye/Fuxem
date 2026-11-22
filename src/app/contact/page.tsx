@@ -40,8 +40,8 @@ export default function ContactPage() {
             <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-stone-100">Support & General Questions</h2>
             <p className="mt-3 text-sm leading-6 text-stone-300">
               For general questions, account issues, or platform support, email{' '}
-              <a href="mailto:support@fuxem.xyz" className="text-cyan-200 underline decoration-cyan-200/40 underline-offset-4">
-                support@fuxem.xyz
+              <a href="mailto:support@fuxem.com" className="text-cyan-200 underline decoration-cyan-200/40 underline-offset-4">
+                support@fuxem.com
               </a>
               .
             </p>
@@ -51,8 +51,8 @@ export default function ContactPage() {
             <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-stone-100">Privacy & Data Requests</h2>
             <p className="mt-3 text-sm leading-6 text-stone-300">
               Privacy requests and data-rights inquiries should be sent to{' '}
-              <a href="mailto:privacy@fuxem.xyz" className="text-cyan-200 underline decoration-cyan-200/40 underline-offset-4">
-                privacy@fuxem.xyz
+              <a href="mailto:privacy@fuxem.com" className="text-cyan-200 underline decoration-cyan-200/40 underline-offset-4">
+                privacy@fuxem.com
               </a>
               .
             </p>
@@ -62,8 +62,8 @@ export default function ContactPage() {
             <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-stone-100">Copyright & DMCA</h2>
             <p className="mt-3 text-sm leading-6 text-stone-300">
               Use{' '}
-              <a href="mailto:dmca@fuxem.xyz" className="text-cyan-200 underline decoration-cyan-200/40 underline-offset-4">
-                dmca@fuxem.xyz
+              <a href="mailto:dmca@fuxem.com" className="text-cyan-200 underline decoration-cyan-200/40 underline-offset-4">
+                dmca@fuxem.com
               </a>{' '}
               for takedown requests and related notices.
             </p>
@@ -73,8 +73,8 @@ export default function ContactPage() {
             <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-stone-100">Compliance & Safety</h2>
             <p className="mt-3 text-sm leading-6 text-stone-300">
               Report suspected policy violations or compliance concerns to{' '}
-              <a href="mailto:compliance@fuxem.xyz" className="text-cyan-200 underline decoration-cyan-200/40 underline-offset-4">
-                compliance@fuxem.xyz
+              <a href="mailto:compliance@fuxem.com" className="text-cyan-200 underline decoration-cyan-200/40 underline-offset-4">
+                compliance@fuxem.com
               </a>
               .
             </p>

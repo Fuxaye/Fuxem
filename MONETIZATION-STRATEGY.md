@@ -2,7 +2,7 @@
 
 **Effective Date:** [To be set]
 
-This document outlines the monetization approach and payment processor strategy for fuxem.xyz, an adult content hosting platform.
+This document outlines the monetization approach and payment processor strategy for fuxem.com, an adult content hosting platform.
 
 ## 1. Revenue Streams
 - **Premium Memberships:** Offer paid subscriptions for access to exclusive content, advanced features, or ad-free experience.

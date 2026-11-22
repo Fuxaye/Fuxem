@@ -2,7 +2,7 @@
 
 **Effective Date:** July 12, 2026
 
-Welcome to fuxem.xyz. By accessing or using our platform, you agree to these Terms of Service. Please read them carefully.
+Welcome to fuxem.com. By accessing or using our platform, you agree to these Terms of Service. Please read them carefully.
 
 ## 1. Eligibility
 
@@ -27,7 +27,7 @@ Welcome to fuxem.xyz. By accessing or using our platform, you agree to these Ter
 
 ## 5. DMCA & Copyright
 
-- If you believe your copyright is infringed, contact: [dmca@fuxem.xyz](mailto:dmca@fuxem.xyz)
+- If you believe your copyright is infringed, contact: [dmca@fuxem.com](mailto:dmca@fuxem.com)
 - We will promptly respond to valid DMCA requests.
 
 ## 6. Jurisdiction & Access
@@ -46,4 +46,4 @@ Welcome to fuxem.xyz. By accessing or using our platform, you agree to these Ter
 
 ## 9. Contact
 
-For questions, contact: [support@fuxem.xyz](mailto:support@fuxem.xyz)
+For questions, contact: [support@fuxem.com](mailto:support@fuxem.com)

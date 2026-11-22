@@ -2,7 +2,7 @@
 
 **Effective Date:** [To be set]
 
-This document outlines the core technical features for fuxem.xyz, focusing on tagging, search, storage, CDN, and performer profiles.
+This document outlines the core technical features for fuxem.com, focusing on tagging, search, storage, CDN, and performer profiles.
 
 ## 1. Tagging & Categories
 - Allow users to tag content with kinks, categories, and performer names.

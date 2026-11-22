@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card'
 
 import HostedVideoFrame from './hosted-video-frame'
 import MemberGateControls from './member-gate-controls'
+import PublicReportButton from './public-report-button'
 import type { PublicVideoTileProps } from './public-media-types'
 
 export default function PublicVideoTile({
@@ -52,6 +53,7 @@ export default function PublicVideoTile({
         ) : null}
 
         <MemberGateControls isAuthenticated={isAuthenticated} onAction={onMemberAction} compact />
+        <PublicReportButton videoId={video.id} videoTitle={video.title} />
 
         <Button
           type="button"

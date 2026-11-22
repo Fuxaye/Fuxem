@@ -26,7 +26,11 @@ const dmMono = DM_Mono({
 
 export const metadata: Metadata = {
   title: 'fuxem',
-  description: 'fuxem is a dark-themed creator platform for verified adults, social discovery, uploads, and community.'
+  description: 'fuxem is a dark-themed creator platform for verified adults, social discovery, uploads, and community.',
+  other: {
+    rating: 'adult',
+    RATING: 'RTA-5042-1996-1400-1577-RTA',
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

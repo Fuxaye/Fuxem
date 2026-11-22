@@ -126,6 +126,10 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next()
   }
 
+  if (pathname.startsWith('/api/public/')) {
+    return NextResponse.next()
+  }
+
 
   if (isPublicPath(pathname)) {
     return NextResponse.next()

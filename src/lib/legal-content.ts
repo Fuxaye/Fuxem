@@ -14,10 +14,10 @@ export type LegalDocument = {
 
 export const PRIVACY_POLICY: LegalDocument = {
   title: 'Privacy Policy',
-  description: 'How fuxem.xyz collects, uses, and protects account, content, and technical data.',
+  description: 'How fuxem.com collects, uses, and protects account, content, and technical data.',
   effectiveDate: 'July 12, 2026',
   intro:
-    'fuxem.xyz is committed to protecting your privacy. This policy explains what information we collect, how we use it, and your rights regarding your data.',
+    'fuxem.com is committed to protecting your privacy. This policy explains what information we collect, how we use it, and your rights regarding your data.',
   sections: [
     {
       heading: '1. Information We Collect',
@@ -74,7 +74,7 @@ export const PRIVACY_POLICY: LegalDocument = {
         'Right to data portability: request your data in a machine-readable format.',
         'California residents (CCPA): you have the right to know, delete, and opt out of the sale of personal information. We do not sell personal information.',
         'EU/UK residents (GDPR): you have the right to lodge a complaint with your supervisory authority.',
-        'To exercise any of these rights, email: privacy@fuxem.xyz',
+        'To exercise any of these rights, email: privacy@fuxem.com',
       ],
     },
     {
@@ -85,17 +85,17 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       heading: '8. Contact',
-      body: ['For privacy questions or requests, email: privacy@fuxem.xyz'],
+      body: ['For privacy questions or requests, email: privacy@fuxem.com'],
     },
   ],
 }
 
 export const TERMS_OF_SERVICE: LegalDocument = {
   title: 'Terms of Service',
-  description: 'The eligibility, moderation, privacy, and content rules for using fuxem.xyz.',
+  description: 'The eligibility, moderation, privacy, and content rules for using fuxem.com.',
   effectiveDate: 'July 12, 2026',
   intro:
-    'Welcome to fuxem.xyz. By accessing or using our platform, you agree to these Terms of Service. Please read them carefully.',
+    'Welcome to fuxem.com. By accessing or using our platform, you agree to these Terms of Service. Please read them carefully.',
   sections: [
     {
       heading: '1. Eligibility',
@@ -143,7 +143,7 @@ export const TERMS_OF_SERVICE: LegalDocument = {
     {
       heading: '6. DMCA & Copyright',
       body: [
-        'If you believe your copyright is infringed, see our full DMCA Policy or contact: dmca@fuxem.xyz',
+        'If you believe your copyright is infringed, see our full DMCA Policy or contact: dmca@fuxem.com',
         'We will promptly respond to valid DMCA takedown requests.',
         'Counter-notices may be submitted as provided under the DMCA.',
       ],
@@ -169,17 +169,17 @@ export const TERMS_OF_SERVICE: LegalDocument = {
     },
     {
       heading: '10. Contact',
-      body: ['For questions, contact: support@fuxem.xyz'],
+      body: ['For questions, contact: support@fuxem.com'],
     },
   ],
 }
 
 export const COMMUNITY_GUIDELINES: LegalDocument = {
   title: 'Community Guidelines',
-  description: 'The core safety, consent, and moderation rules for participating on fuxem.xyz.',
+  description: 'The core safety, consent, and moderation rules for participating on fuxem.com.',
   effectiveDate: 'July 12, 2026',
   intro:
-    'fuxem.xyz is a platform for sharing adult content by and for consenting adults. To maintain a safe and legal environment, we require all users to follow these minimal guidelines:',
+    'fuxem.com is a platform for sharing adult content by and for consenting adults. To maintain a safe and legal environment, we require all users to follow these minimal guidelines:',
   sections: [
     {
       heading: '1. Prohibited Content',
@@ -215,24 +215,24 @@ export const COMMUNITY_GUIDELINES: LegalDocument = {
     },
     {
       heading: '5. Appeals',
-      body: ['If your content is removed or your account is banned, you may appeal by contacting: moderation@fuxem.xyz'],
+      body: ['If your content is removed or your account is banned, you may appeal by contacting: moderation@fuxem.com'],
     },
   ],
 }
 
 export const COMPLIANCE_2257: LegalDocument = {
   title: '18 U.S.C. § 2257 Record-Keeping Requirements Compliance Statement',
-  description: 'Record-keeping compliance statement for all sexually explicit content on fuxem.xyz pursuant to 18 U.S.C. § 2257.',
+  description: 'Record-keeping compliance statement for all sexually explicit content on fuxem.com pursuant to 18 U.S.C. § 2257.',
   effectiveDate: 'July 12, 2026',
   intro:
-    'All visual depictions of actual sexually explicit conduct that appear on fuxem.xyz were produced with all performers who were 18 years of age or older at the time of production. fuxem.xyz operates in compliance with 18 U.S.C. § 2257 and 28 C.F.R. Part 75.',
+    'All visual depictions of actual sexually explicit conduct that appear on fuxem.com were produced with all performers who were 18 years of age or older at the time of production. fuxem.com operates in compliance with 18 U.S.C. § 2257 and 28 C.F.R. Part 75.',
   sections: [
     {
       heading: 'Custodian of Records',
       body: [
         'The custodian of records required to be maintained pursuant to 18 U.S.C. § 2257 and 28 C.F.R. Part 75 is:',
-        'fuxem.xyz / Compliance Officer',
-        'records@fuxem.xyz',
+        'fuxem.com / Compliance Officer',
+        'records@fuxem.com',
         'Records are available for inspection during regular business hours upon lawful request.',
       ],
     },
@@ -240,7 +240,7 @@ export const COMPLIANCE_2257: LegalDocument = {
       heading: 'Third-Party Content',
       body: [
         'With respect to content produced by third-party content producers, including user-generated content, such producers are the primary producers of such content and are solely responsible for maintaining the records required pursuant to 18 U.S.C. § 2257 and 28 C.F.R. Part 75.',
-        'All users who upload content to fuxem.xyz certify, by uploading, that all performers depicted are 18 years of age or older and that compliant age verification records are held by the uploader.',
+        'All users who upload content to fuxem.com certify, by uploading, that all performers depicted are 18 years of age or older and that compliant age verification records are held by the uploader.',
       ],
     },
     {
@@ -252,26 +252,26 @@ export const COMPLIANCE_2257: LegalDocument = {
     {
       heading: 'Reporting Suspected Violations',
       body: [
-        'If you believe any content on this site depicts a minor, please report it immediately to: compliance@fuxem.xyz',
+        'If you believe any content on this site depicts a minor, please report it immediately to: compliance@fuxem.com',
         'You may also report such material to the National Center for Missing and Exploited Children (NCMEC) at CyberTipline.org or to the FBI at tips.fbi.gov.',
       ],
     },
   ],
   closingNote:
-    'This statement is made in compliance with 18 U.S.C. § 2257 and 28 C.F.R. Part 75. For questions regarding this statement, contact: compliance@fuxem.xyz',
+    'This statement is made in compliance with 18 U.S.C. § 2257 and 28 C.F.R. Part 75. For questions regarding this statement, contact: compliance@fuxem.com',
 }
 
 export const DMCA_POLICY: LegalDocument = {
   title: 'DMCA Copyright Policy',
-  description: 'Copyright takedown procedures and counter-notice policy for fuxem.xyz under the Digital Millennium Copyright Act.',
+  description: 'Copyright takedown procedures and counter-notice policy for fuxem.com under the Digital Millennium Copyright Act.',
   effectiveDate: 'July 12, 2026',
   intro:
-    'fuxem.xyz respects the intellectual property rights of others and expects users of our platform to do the same. We will respond to notices of alleged copyright infringement that comply with the Digital Millennium Copyright Act (DMCA). This policy explains how to submit a takedown notice and how to submit a counter-notice.',
+    'fuxem.com respects the intellectual property rights of others and expects users of our platform to do the same. We will respond to notices of alleged copyright infringement that comply with the Digital Millennium Copyright Act (DMCA). This policy explains how to submit a takedown notice and how to submit a counter-notice.',
   sections: [
     {
       heading: '1. Submitting a DMCA Takedown Notice',
       body: [
-        'If you believe that content on fuxem.xyz infringes your copyright, please send a written notice to our designated Copyright Agent at: dmca@fuxem.xyz',
+        'If you believe that content on fuxem.com infringes your copyright, please send a written notice to our designated Copyright Agent at: dmca@fuxem.com',
         'Your notice must include: (a) a physical or electronic signature of the copyright owner or authorised agent; (b) identification of the copyrighted work claimed to have been infringed; (c) identification of the material that is claimed to be infringing, including a URL or sufficient detail to locate it; (d) your contact information (name, address, telephone number, and email); (e) a statement that you have a good-faith belief that the use is not authorised by the copyright owner, its agent, or law; (f) a statement, made under penalty of perjury, that the information in your notice is accurate and that you are the copyright owner or authorised to act on their behalf.',
       ],
     },
@@ -286,7 +286,7 @@ export const DMCA_POLICY: LegalDocument = {
     {
       heading: '3. Submitting a DMCA Counter-Notice',
       body: [
-        'If you believe your content was removed in error, you may submit a counter-notice to: dmca@fuxem.xyz',
+        'If you believe your content was removed in error, you may submit a counter-notice to: dmca@fuxem.com',
         'Your counter-notice must include: (a) your physical or electronic signature; (b) identification of the material that was removed and its former location; (c) a statement under penalty of perjury that you have a good-faith belief the material was removed by mistake or misidentification; (d) your name, address, telephone number, and a statement that you consent to the jurisdiction of the Federal District Court for the district in which your address is located.',
         'If we receive a valid counter-notice, we may restore the content unless the original complainant files a court action within 10–14 business days.',
       ],
@@ -300,8 +300,8 @@ export const DMCA_POLICY: LegalDocument = {
     {
       heading: '5. Copyright Agent Contact',
       body: [
-        'Designated Copyright Agent: fuxem.xyz / DMCA Agent',
-        'Email: dmca@fuxem.xyz',
+        'Designated Copyright Agent: fuxem.com / DMCA Agent',
+        'Email: dmca@fuxem.com',
         'Please use "DMCA Takedown Notice" or "DMCA Counter-Notice" as the subject line.',
       ],
     },
