@@ -15,6 +15,7 @@ import {
   Upload,
 } from 'lucide-react'
 
+import UploadProgress from '@/app/_components/upload-progress'
 import { Badge } from '@/components/ui/badge'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -193,6 +194,8 @@ export default function MyVideosClient({
   const [success, setSuccess] = useState('')
   const [pendingId, setPendingId] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [uploadPercent, setUploadPercent] = useState<number | null>(null)
+  const [uploadLabel, setUploadLabel] = useState('')
 
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
@@ -240,7 +243,13 @@ export default function MyVideosClient({
         return
       }
 
-      const [uploadedUrl] = await uploadProfileVideos(username, [videoFile])
+      setUploadPercent(0)
+      setUploadLabel(`Uploading ${videoFile.name}`)
+      const [uploadedUrl] = await uploadProfileVideos(username, [videoFile], (progress) => {
+        setUploadPercent(progress.percent)
+        setUploadLabel(`Uploading ${progress.fileName}`)
+      })
+      setUploadPercent(null)
 
       const response = await createVideo({
         title,
@@ -263,6 +272,7 @@ export default function MyVideosClient({
       setError(err instanceof Error ? err.message : 'Unable to upload video.')
     } finally {
       setIsSubmitting(false)
+      setUploadPercent(null)
     }
   }
 
@@ -274,12 +284,19 @@ export default function MyVideosClient({
       setError('')
       setSuccess('')
       setPhotoMessage('')
-      const urls = await uploadProfilePhotos(username, files)
+      setUploadPercent(0)
+      setUploadLabel('Uploading pictures')
+      const urls = await uploadProfilePhotos(username, files, (progress) => {
+        setUploadPercent(progress.percent)
+        setUploadLabel(`Uploading ${progress.fileName} (${progress.index} of ${progress.count})`)
+      })
+      setUploadPercent(null)
       setPhotoMessage(`${urls.length} picture${urls.length === 1 ? '' : 's'} saved to /u/${username}/pyx.`)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to upload pictures.')
     } finally {
       setIsSubmitting(false)
+      setUploadPercent(null)
     }
   }
 
@@ -363,6 +380,8 @@ export default function MyVideosClient({
           </div>
         </div>
       </Card>
+
+      {uploadPercent !== null ? <UploadProgress percent={uploadPercent} label={uploadLabel} /> : null}
 
       <Card className={cn(surfaceClass, 'mt-6 rounded-3xl')}>
         <CardHeader className="gap-2 p-5 sm:p-7">

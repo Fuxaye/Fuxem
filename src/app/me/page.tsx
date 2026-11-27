@@ -31,7 +31,7 @@ const accountLinks = [
   {
     title: 'Edit profile',
     description: 'Photos, bio, and how you show up to other members.',
-    href: ROUTES.PROFILE,
+    href: ROUTES.PROFILE_EDIT,
   },
   {
     title: 'Public profile',

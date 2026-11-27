@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
 
-import { MESSAGES } from '@/lib/constants'
 import prisma from '@/lib/prisma'
 
 export async function assertEmailVerifiedForMedia(userId: string): Promise<NextResponse | null> {
@@ -10,7 +9,7 @@ export async function assertEmailVerifiedForMedia(userId: string): Promise<NextR
   })
 
   if (!user?.emailVerified) {
-    return NextResponse.json({ error: MESSAGES.EMAIL_VERIFICATION_REQUIRED }, { status: 403 })
+    return NextResponse.json({ error: 'Verify your email before uploading media.' }, { status: 403 })
   }
 
   return null

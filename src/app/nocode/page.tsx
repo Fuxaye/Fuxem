@@ -23,7 +23,7 @@ type RegisterResponse = {
 }
 
 const CP = "Copperplate, 'Copperplate Gothic Light', fantasy"
-const PROFILE_SETUP_PATH = `${ROUTES.PROFILE}?setup=1`
+const PROFILE_SETUP_PATH = `${ROUTES.PROFILE_EDIT}?setup=1`
 const LOGIN_AFTER_SIGNUP = `${ROUTES.LOGIN}?returnTo=${encodeURIComponent(PROFILE_SETUP_PATH)}`
 const MAX_BIRTH_DATE = getMaximumBirthDateIso()
 

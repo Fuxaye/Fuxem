@@ -1,5 +1,6 @@
-import { redirect } from 'next/navigation'
+import { redirectToOwnPublicProfile } from '@/lib/own-profile'
+import { ROUTES } from '@/lib/constants'
 
-export default function Page() {
-  redirect('/profile/view')
+export default async function Page() {
+  await redirectToOwnPublicProfile(ROUTES.PROFILE_VIEW)
 }

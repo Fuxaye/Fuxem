@@ -459,7 +459,7 @@ export default function SearchPage() {
                   Inbox
                 </Link>
                 <Link
-                  href={ROUTES.PROFILE}
+                  href={ROUTES.PROFILE_EDIT}
                   title="Edit your profile"
                   className="text-sm font-medium text-stone-300 underline decoration-white/25 underline-offset-4 transition hover:text-white hover:decoration-white"
                 >

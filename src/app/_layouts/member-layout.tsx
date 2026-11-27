@@ -242,9 +242,9 @@ export default function MemberLayout({ children, initialUser, isBurner }: Member
   const menuItems = getMemberMenuItems(initialUser?.profileHref)
   const currentPageTitle = safePathname === ROUTES.ME
     ? 'Your account'
-    : safePathname === ROUTES.PROFILE
+    : safePathname === ROUTES.PROFILE_EDIT
       ? 'Edit profile'
-      : safePathname === ROUTES.PROFILE_VIEW
+      : safePathname === ROUTES.PROFILE || safePathname === ROUTES.PROFILE_VIEW
         ? 'View profile'
         : safePathname.startsWith('/usergroup/') && safePathname.endsWith('/main')
     ? 'Member Home'

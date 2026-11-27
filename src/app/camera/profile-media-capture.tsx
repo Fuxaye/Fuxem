@@ -1,9 +1,10 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Camera, CameraOff, Circle, Loader2, Square, UploadCloud } from 'lucide-react'
+import { Camera, CameraOff, Circle, Square, UploadCloud } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
+import UploadProgress from '@/app/_components/upload-progress'
 import { uploadMemberMediaBlob } from '@/lib/photo-upload'
 
 type MediaPolicy = {
@@ -44,6 +45,7 @@ export default function ProfileMediaCapture() {
 
   const [mediaState, setMediaState] = useState<MediaState | null>(null)
   const [status, setStatus] = useState<'idle' | 'capturing' | 'uploading'>('idle')
+  const [uploadPercent, setUploadPercent] = useState(0)
   const [isRecording, setIsRecording] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
@@ -108,7 +110,10 @@ export default function ProfileMediaCapture() {
   }
 
   async function uploadCapturedMedia(kind: 'photo' | 'video', blob: Blob, fileName: string) {
-    const url = await uploadMemberMediaBlob(kind, blob, fileName)
+    setUploadPercent(0)
+    const url = await uploadMemberMediaBlob(kind, blob, fileName, (progress) => {
+      setUploadPercent(progress.percent)
+    })
     setMediaState((previousState) => {
       if (!previousState) return previousState
       const photoUrls =
@@ -337,10 +342,7 @@ export default function ProfileMediaCapture() {
       </div>
 
       {status === 'uploading' && (
-        <p className="mt-3 inline-flex items-center gap-2 rounded-xl border border-sky-400/25 bg-sky-500/10 px-3 py-2 text-sm text-sky-200">
-          <Loader2 className="h-4 w-4 animate-spin" />
-          Uploading and saving to profile...
-        </p>
+        <UploadProgress percent={uploadPercent} label="Uploading and saving to profile" />
       )}
 
       {error && (

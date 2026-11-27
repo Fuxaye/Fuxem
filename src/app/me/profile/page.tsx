@@ -1,2 +1,7 @@
 import { redirect } from 'next/navigation'
-export default function Page(){ redirect('/profile') }
+
+import { ROUTES } from '@/lib/constants'
+
+export default function Page() {
+  redirect(ROUTES.PROFILE_EDIT)
+}

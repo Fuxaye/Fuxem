@@ -1,8 +1,25 @@
+import jwt from 'jsonwebtoken'
 import Link from 'next/link'
+import { cookies } from 'next/headers'
 import { notFound } from 'next/navigation'
 
 import BlockReportMenu from '@/app/_components/block-report-menu'
+import { AUTH_COOKIE_NAME, ROUTES } from '@/lib/constants'
 import prisma from '@/lib/prisma'
+import type { AuthTokenPayload } from '@/lib/types'
+
+async function getViewerId(): Promise<string | null> {
+  const token = (await cookies()).get(AUTH_COOKIE_NAME)?.value
+  const jwtSecret = process.env.JWT_SECRET
+  if (!token || !jwtSecret) return null
+
+  try {
+    const payload = jwt.verify(token, jwtSecret) as AuthTokenPayload & { sub?: string }
+    return (typeof payload.userId === 'string' && payload.userId) || (typeof payload.sub === 'string' && payload.sub) || null
+  } catch {
+    return null
+  }
+}
 
 function formatRelativeSince(date: Date): string {
   const deltaMs = Date.now() - date.getTime()
@@ -57,6 +74,9 @@ export default async function UserPage({
     notFound()
   }
 
+  const viewerId = await getViewerId()
+  const isOwner = viewerId === user.id
+
   const location = [user.profile?.city, user.profile?.state, user.profile?.country]
     .filter(Boolean)
     .join(', ')
@@ -98,6 +118,14 @@ export default async function UserPage({
             </div>
 
             <div className="flex flex-wrap gap-2">
+              {isOwner ? (
+                <Link
+                  href={ROUTES.PROFILE_EDIT}
+                  className="rounded-lg border border-amber-200/40 bg-amber-300/15 px-4 py-2 text-sm text-amber-100 transition hover:bg-amber-300/25"
+                >
+                  Edit profile
+                </Link>
+              ) : null}
               <Link
                 href="/me/messages"
                 className="rounded-lg border border-white/20 bg-white/[0.03] px-4 py-2 text-sm text-stone-100 transition hover:border-white/35 hover:bg-white/[0.1]"

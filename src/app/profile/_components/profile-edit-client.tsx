@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 
+import UploadProgress from '@/app/_components/upload-progress'
 import MemberLayout from '@/app/_layouts/member-layout'
 import { deleteMemberMedia, fetchMemberProfile, updateMemberProfile } from '@/lib/api'
 import {
@@ -49,6 +50,8 @@ export default function ProfileEditClient({ initialSetup = false }: { initialSet
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [uploading, setUploading] = useState<'photo' | 'video' | null>(null)
+  const [uploadPercent, setUploadPercent] = useState(0)
+  const [uploadLabel, setUploadLabel] = useState('')
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
 
@@ -104,9 +107,9 @@ export default function ProfileEditClient({ initialSetup = false }: { initialSet
       firstName: displayName || data?.user.username || 'Member',
       displayName: displayName || data?.user.displayName || 'Member',
       avatarUrl: avatarUrl || undefined,
-      profileHref: ROUTES.PROFILE_VIEW,
+      profileHref: publicProfileHref,
     }),
-    [avatarUrl, data, displayName]
+    [avatarUrl, data, displayName, publicProfileHref]
   )
 
   async function handleSave(event: FormEvent) {
@@ -148,11 +151,16 @@ export default function ProfileEditClient({ initialSetup = false }: { initialSet
     if (!files?.length || !data) return
 
     setUploading('photo')
+    setUploadPercent(0)
+    setUploadLabel('Uploading pictures')
     setError('')
     setMessage('')
 
     try {
-      const newUrls = await uploadProfilePhotos(data.user.id, files)
+      const newUrls = await uploadProfilePhotos(data.user.id, files, (progress) => {
+        setUploadPercent(progress.percent)
+        setUploadLabel(`Uploading ${progress.fileName} (${progress.index} of ${progress.count})`)
+      })
       setPhotoUrls((previous) => Array.from(new Set([...newUrls, ...previous])))
       if (!avatarUrl && newUrls[0]) {
         setAvatarUrl(newUrls[0])
@@ -170,11 +178,16 @@ export default function ProfileEditClient({ initialSetup = false }: { initialSet
     if (!files?.length || !data) return
 
     setUploading('video')
+    setUploadPercent(0)
+    setUploadLabel('Uploading video')
     setError('')
     setMessage('')
 
     try {
-      const newUrls = await uploadProfileVideos(data.user.id, files)
+      const newUrls = await uploadProfileVideos(data.user.id, files, (progress) => {
+        setUploadPercent(progress.percent)
+        setUploadLabel(`Uploading ${progress.fileName}`)
+      })
       setVideoUrls((previous) => Array.from(new Set([...newUrls, ...previous])))
       setMessage(`${newUrls.length} video${newUrls.length === 1 ? '' : 's'} uploaded.`)
     } catch (err) {
@@ -213,7 +226,7 @@ export default function ProfileEditClient({ initialSetup = false }: { initialSet
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:py-10">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-text-muted">Profile builder</p>
+            <p className="text-[11px] uppercase tracking-[0.22em] text-text-muted">/profile/edit</p>
             <h1 className="mt-2 text-2xl font-semibold text-text-primary">Edit your profile</h1>
             <p className="mt-1 text-sm text-text-muted">
               Add photos and details members see on{' '}
@@ -224,10 +237,10 @@ export default function ProfileEditClient({ initialSetup = false }: { initialSet
             </p>
           </div>
           <Link
-            href={ROUTES.PROFILE_VIEW}
-            className="rounded-xl border border-border-subtle px-4 py-2 text-sm text-text-muted hover:text-text-primary"
+            href={publicProfileHref}
+            className="rounded-xl border border-border-subtle px-4 py-2 text-sm text-text-primary hover:border-border-strong"
           >
-            Preview
+            View profile
           </Link>
         </div>
 
@@ -286,7 +299,7 @@ export default function ProfileEditClient({ initialSetup = false }: { initialSet
                 onChange={(event) => void handlePhotoUpload(event.target.files)}
                 disabled={uploading !== null}
               />
-              {uploading === 'photo' ? <p className="mt-2 text-xs text-text-muted">Uploading…</p> : null}
+              {uploading === 'photo' ? <UploadProgress percent={uploadPercent} label={uploadLabel} /> : null}
             </section>
 
             {mediaPolicy?.allowVideos ? (
@@ -319,7 +332,7 @@ export default function ProfileEditClient({ initialSetup = false }: { initialSet
                   onChange={(event) => void handleVideoUpload(event.target.files)}
                   disabled={uploading !== null}
                 />
-                {uploading === 'video' ? <p className="mt-2 text-xs text-text-muted">Uploading…</p> : null}
+                {uploading === 'video' ? <UploadProgress percent={uploadPercent} label={uploadLabel} /> : null}
               </section>
             ) : null}
 

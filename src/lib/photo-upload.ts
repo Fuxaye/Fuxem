@@ -1,47 +1,105 @@
-async function uploadMemberMedia(kind: 'photo' | 'video', file: File): Promise<string> {
+export type UploadProgress = {
+  percent: number
+  fileName: string
+  index: number
+  count: number
+}
+
+type ProgressHandler = (progress: UploadProgress) => void
+
+function uploadMemberMedia(
+  kind: 'photo' | 'video',
+  file: File,
+  onFileProgress?: (loaded: number, total: number) => void
+): Promise<string> {
   const formData = new FormData()
   formData.append('kind', kind)
   formData.append('file', file)
 
-  const response = await fetch('/api/member/media/upload', {
-    method: 'POST',
-    body: formData,
+  return new Promise((resolve, reject) => {
+    const request = new XMLHttpRequest()
+    request.open('POST', '/api/member/media/upload')
+    request.upload.onprogress = (event) => {
+      if (event.lengthComputable) {
+        onFileProgress?.(event.loaded, event.total)
+      }
+    }
+    request.onerror = () => reject(new Error(`${kind} upload failed.`))
+    request.onload = () => {
+      const payload = (() => {
+        try {
+          return JSON.parse(request.responseText) as { url?: string; error?: string }
+        } catch {
+          return null
+        }
+      })()
+
+      if (request.status < 200 || request.status >= 300 || !payload?.url) {
+        reject(new Error(payload?.error || `${kind} upload failed.`))
+        return
+      }
+
+      resolve(payload.url)
+    }
+    request.send(formData)
   })
+}
 
-  const payload = (await response.json().catch(() => null)) as { url?: string; error?: string } | null
+async function uploadFiles(
+  kind: 'photo' | 'video',
+  files: ArrayLike<File>,
+  onProgress?: ProgressHandler
+): Promise<string[]> {
+  const list = Array.from(files)
+  const uploadedUrls: string[] = []
 
-  if (!response.ok || !payload?.url) {
-    throw new Error(payload?.error || `${kind} upload failed.`)
+  for (let index = 0; index < list.length; index += 1) {
+    const file = list[index]
+    const url = await uploadMemberMedia(kind, file, (loaded, total) => {
+      const fraction = total > 0 ? loaded / total : 0
+      const percent = ((index + fraction) / list.length) * 100
+      onProgress?.({
+        percent,
+        fileName: file.name,
+        index: index + 1,
+        count: list.length,
+      })
+    })
+    uploadedUrls.push(url)
+    onProgress?.({
+      percent: ((index + 1) / list.length) * 100,
+      fileName: file.name,
+      index: index + 1,
+      count: list.length,
+    })
   }
 
-  return payload.url
+  return uploadedUrls
 }
 
 export async function uploadMemberMediaBlob(
   kind: 'photo' | 'video',
   blob: Blob,
-  fileName: string
+  fileName: string,
+  onProgress?: ProgressHandler
 ): Promise<string> {
   const file = new File([blob], fileName, { type: blob.type || 'application/octet-stream' })
-  return uploadMemberMedia(kind, file)
+  const [url] = await uploadFiles(kind, [file], onProgress)
+  return url
 }
 
-export async function uploadProfilePhotos(_userId: string, files: ArrayLike<File>): Promise<string[]> {
-  const uploadedUrls: string[] = []
-
-  for (const file of Array.from(files)) {
-    uploadedUrls.push(await uploadMemberMedia('photo', file))
-  }
-
-  return uploadedUrls
+export async function uploadProfilePhotos(
+  _userId: string,
+  files: ArrayLike<File>,
+  onProgress?: ProgressHandler
+): Promise<string[]> {
+  return uploadFiles('photo', files, onProgress)
 }
 
-export async function uploadProfileVideos(_userId: string, files: ArrayLike<File>): Promise<string[]> {
-  const uploadedUrls: string[] = []
-
-  for (const file of Array.from(files)) {
-    uploadedUrls.push(await uploadMemberMedia('video', file))
-  }
-
-  return uploadedUrls
+export async function uploadProfileVideos(
+  _userId: string,
+  files: ArrayLike<File>,
+  onProgress?: ProgressHandler
+): Promise<string[]> {
+  return uploadFiles('video', files, onProgress)
 }

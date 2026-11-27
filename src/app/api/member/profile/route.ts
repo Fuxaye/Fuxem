@@ -235,12 +235,11 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json({ error: `Video limit reached for your plan (${mediaPolicy.maxVideos} max).` }, { status: 400 })
     }
 
-    if (!nextDisplayName) {
-      return NextResponse.json({ error: MESSAGES.FIELD_REQUIRED }, { status: 400 })
-    }
-
-    if (!nextCity || !nextGender || !nextSexualOrientation) {
-      return NextResponse.json({ error: MESSAGES.FIELD_REQUIRED }, { status: 400 })
+    if (!nextDisplayName || !nextCity || !nextGender || !nextSexualOrientation) {
+      return NextResponse.json(
+        { error: 'Display name, city, gender, and orientation are required before a profile can be saved.' },
+        { status: 400 }
+      )
     }
 
     const location = buildLocation(nextCity, nextState, nextCountry)

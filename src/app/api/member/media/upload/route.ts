@@ -75,8 +75,18 @@ export async function POST(request: NextRequest) {
     }
 
     const contentType = baseContentType(file.type)
+    const extension = file.name.split('.').pop()?.trim().toLowerCase() || ''
+    const videoTypeFromExtension =
+      extension === 'mp4'
+        ? 'video/mp4'
+        : extension === 'webm'
+          ? 'video/webm'
+          : extension === 'mov'
+            ? 'video/quicktime'
+            : ''
+    const resolvedVideoType = ALLOWED_VIDEO_TYPES.has(contentType) ? contentType : videoTypeFromExtension
     const isValidImage = ALLOWED_IMAGE_TYPES.has(contentType)
-    const isValidVideo = ALLOWED_VIDEO_TYPES.has(contentType)
+    const isValidVideo = Boolean(resolvedVideoType)
 
     if (kind === 'photo' && !isValidImage) {
       return NextResponse.json({ error: 'Unsupported image type.' }, { status: 400 })

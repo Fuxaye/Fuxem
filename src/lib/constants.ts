@@ -307,6 +307,7 @@ export const ROUTES = {
   PIN_REVEAL: '/pin-reveal',
   PSK: '/psk',
   PROFILE: '/profile',
+  PROFILE_EDIT: '/profile/edit',
   PROFILE_VIEW: '/profile/view',
   PROFILE_CAM: '/profile/cam',
   SETTINGS: '/settings',
@@ -352,5 +353,5 @@ export const MEMBER_MENU_ITEMS = [
   { label: 'Messages', href: ROUTES.ME_MESSAGES },
   { label: 'Live Chat', href: ROUTES.CHATROOM },
   { label: 'Groups', href: ROUTES.GROUPS },
-  { label: 'Profile', href: ROUTES.ME_PROFILE },
+  { label: 'Profile', href: ROUTES.PROFILE },
 ] as const

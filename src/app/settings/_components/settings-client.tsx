@@ -210,7 +210,7 @@ export default function SettingsClient() {
               Back to dashboard
             </Link>
             <Link
-              href={ROUTES.PROFILE}
+              href={ROUTES.PROFILE_EDIT}
               className="rounded-xl border border-white/20 px-4 py-2 text-sm text-stone-200 transition hover:border-white/35 hover:bg-white/[0.04] hover:text-white"
             >
               Edit profile
