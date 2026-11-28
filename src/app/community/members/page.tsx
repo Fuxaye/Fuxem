@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import TopQuickNav from '@/app/_components/top-quick-nav'
 import { INTEREST_TAG_OPTIONS, ROUTES, SEARCH_LOCATION_OPTIONS } from '@/lib/constants'
+import { distanceMiles, formatDistance, getViewerCoordinates } from '@/lib/distance'
 import prisma from '@/lib/prisma'
 
 export const dynamic = 'force-dynamic'
@@ -31,6 +32,7 @@ function getRole(profile: { lookingFor: string[] }) {
 }
 
 export default async function MembersPage() {
+  const viewerLocation = await getViewerCoordinates()
   let members = await prisma.user.findMany({
     where: {
       status: 'active',
@@ -53,6 +55,8 @@ export default async function MembersPage() {
           city: true,
           state: true,
           country: true,
+          latitude: true,
+          longitude: true,
           bio: true,
           lookingFor: true,
         },
@@ -81,6 +85,8 @@ export default async function MembersPage() {
             city: true,
             state: true,
             country: true,
+            latitude: true,
+            longitude: true,
             bio: true,
             lookingFor: true,
           },
@@ -146,6 +152,15 @@ export default async function MembersPage() {
               const profile = member.profile
               const role = profile ? getRole(profile) : 'Member'
               const location = profile ? getLocation(profile) : 'Location hidden'
+              const distance =
+                viewerLocation && profile?.latitude != null && profile.longitude != null
+                  ? formatDistance(
+                      distanceMiles(viewerLocation, {
+                        latitude: profile.latitude,
+                        longitude: profile.longitude,
+                      })
+                    )
+                  : null
               const bio = profile?.bio || 'Profile details are limited for privacy. Open profile to learn more.'
 
               const profileHref = member.username ? `/u/${member.username}` : ROUTES.PROFILE_VIEW
@@ -166,7 +181,7 @@ export default async function MembersPage() {
               ) : null}
               <p className="text-xs uppercase tracking-[0.16em] text-stone-400">{role}</p>
               <h2 className="mt-2 text-lg font-semibold text-stone-100">{member.displayName}</h2>
-              <p className="text-sm text-stone-400">{location}</p>
+              <p className="text-sm text-stone-400">{distance ? `${location} · ${distance}` : location}</p>
               <p className="mt-3 text-sm leading-6 text-stone-300">{bio}</p>
               <Link
                 href={profileHref}

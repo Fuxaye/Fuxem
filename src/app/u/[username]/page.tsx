@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 
 import BlockReportMenu from '@/app/_components/block-report-menu'
 import { AUTH_COOKIE_NAME, ROUTES } from '@/lib/constants'
+import { distanceMiles, formatDistance, getViewerCoordinates } from '@/lib/distance'
 import prisma from '@/lib/prisma'
 import type { AuthTokenPayload } from '@/lib/types'
 
@@ -59,6 +60,8 @@ export default async function UserPage({
           city: true,
           state: true,
           country: true,
+          latitude: true,
+          longitude: true,
           interests: true,
           lookingFor: true,
           avatarUrl: true,
@@ -80,6 +83,16 @@ export default async function UserPage({
   const location = [user.profile?.city, user.profile?.state, user.profile?.country]
     .filter(Boolean)
     .join(', ')
+  const viewerLocation = isOwner ? null : await getViewerCoordinates()
+  const distance =
+    viewerLocation && user.profile?.latitude != null && user.profile.longitude != null
+      ? formatDistance(
+          distanceMiles(viewerLocation, {
+            latitude: user.profile.latitude,
+            longitude: user.profile.longitude,
+          })
+        )
+      : null
 
   const joinedAt = new Intl.DateTimeFormat('en-US', {
     month: 'short',
@@ -152,6 +165,7 @@ export default async function UserPage({
             <div className="rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2">
               <span className="text-xs uppercase tracking-[0.16em] text-stone-500">Location</span>
               <p className="mt-1 text-stone-200">{location || 'Not shared'}</p>
+              {distance ? <p className="mt-1 text-sm text-amber-100">{distance}</p> : null}
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2">
               <span className="text-xs uppercase tracking-[0.16em] text-stone-500">Member Since</span>

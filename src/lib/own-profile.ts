@@ -17,6 +17,19 @@ function getTokenPayload(token: string): AuthTokenPayload | null {
   }
 }
 
+export async function getSignedInUserId(): Promise<string | null> {
+  const cookieStore = await cookies()
+  const token = cookieStore.get(AUTH_COOKIE_NAME)?.value
+  if (!token) return null
+
+  const payload = getTokenPayload(token)
+  return (
+    (payload && typeof payload.userId === 'string' && payload.userId) ||
+    (payload && typeof payload.sub === 'string' && payload.sub) ||
+    null
+  )
+}
+
 export async function redirectToOwnPublicProfile(returnTo = ROUTES.PROFILE) {
   const cookieStore = await cookies()
   const token = cookieStore.get(AUTH_COOKIE_NAME)?.value

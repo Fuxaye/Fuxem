@@ -30,8 +30,9 @@
     --accent-violet: #7c5cfc;
     --accent-coral: #ff6b6b;
     --accent-teal: #3dcfcf;
-    --font-heading-family: var(--font-cinzel-decorative), 'Times New Roman', serif;
-    --font-body-family: var(--font-cormorant-garamond), 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+    --font-heading: var(--font-rye), 'Times New Roman', serif;
+    --font-heading-family: var(--font-rye), 'Times New Roman', serif;
+    --font-body-family: var(--font-chakra), 'Avenir Next', 'Segoe UI', sans-serif;
     --font-mono-family: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
   }
 

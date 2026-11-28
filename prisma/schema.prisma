@@ -162,6 +162,8 @@ model Profile {
   state           String?
   country         String?
   location        String?
+  latitude        Float?
+  longitude       Float?
   bio             String?
   interests       String[] @default([]) // Array of interest tags
   kinks           Json     @default("[]")

@@ -1,21 +1,28 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import { Cinzel_Decorative, Cormorant_Garamond, DM_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
+import { DM_Mono } from 'next/font/google'
 
 import AgeGate from '@/app/_components/age-gate'
 import CookieConsent from '@/app/_components/cookie-consent'
 import SiteFooter from '@/app/_components/site-footer'
 
-const cinzel = Cinzel_Decorative({
-  subsets: ['latin'],
-  weight: ['400', '700', '900'],
-  variable: '--font-cinzel-decorative',
+const rye = localFont({
+  src: '../fonts/Rye-Regular.ttf',
+  variable: '--font-rye',
+  display: 'swap',
 })
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-cormorant-garamond',
+const chakraPetch = localFont({
+  src: [
+    { path: '../fonts/ChakraPetch-Regular.ttf', weight: '400', style: 'normal' },
+    { path: '../fonts/ChakraPetch-Italic.ttf', weight: '400', style: 'italic' },
+    { path: '../fonts/ChakraPetch-Medium.ttf', weight: '500', style: 'normal' },
+    { path: '../fonts/ChakraPetch-SemiBold.ttf', weight: '600', style: 'normal' },
+    { path: '../fonts/ChakraPetch-Bold.ttf', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-chakra',
+  display: 'swap',
 })
 
 const dmMono = DM_Mono({
@@ -36,7 +43,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark" data-scroll-behavior="smooth">
-      <body className={`${cinzel.variable} ${cormorant.variable} ${dmMono.variable}`}>
+      <body className={`${rye.variable} ${chakraPetch.variable} ${dmMono.variable}`}>
         <AgeGate />
         <CookieConsent />
         {children}

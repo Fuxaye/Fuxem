@@ -35,6 +35,8 @@ export default function ProfileEditClient({ initialSetup = false }: { initialSet
   const [city, setCity] = useState('')
   const [state, setState] = useState('')
   const [country, setCountry] = useState('')
+  const [latitude, setLatitude] = useState<number | null>(null)
+  const [longitude, setLongitude] = useState<number | null>(null)
   const [gender, setGender] = useState('')
   const [genderOther, setGenderOther] = useState('')
   const [pronouns, setPronouns] = useState('')
@@ -72,6 +74,8 @@ export default function ProfileEditClient({ initialSetup = false }: { initialSet
         setCity(response.profile.city || '')
         setState(response.profile.state || '')
         setCountry(response.profile.country || '')
+        setLatitude(response.profile.latitude ?? null)
+        setLongitude(response.profile.longitude ?? null)
         setGender(response.profile.gender || '')
         setGenderOther(response.profile.genderOther || '')
         setPronouns(response.profile.pronouns || '')
@@ -124,6 +128,8 @@ export default function ProfileEditClient({ initialSetup = false }: { initialSet
         city: city.trim(),
         state: state.trim(),
         country: country.trim(),
+        latitude,
+        longitude,
         gender,
         genderOther: gender === 'Other' ? genderOther.trim() : '',
         pronouns,
@@ -145,6 +151,24 @@ export default function ProfileEditClient({ initialSetup = false }: { initialSet
     } finally {
       setSaving(false)
     }
+  }
+
+  function shareLocation() {
+    if (!navigator.geolocation) {
+      setError('This browser cannot share a location.')
+      return
+    }
+
+    setError('')
+    setMessage('')
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setLatitude(position.coords.latitude)
+        setLongitude(position.coords.longitude)
+        setMessage('Location found. Save the profile to let members see how far away you are.')
+      },
+      () => setError('Location permission was blocked.')
+    )
   }
 
   async function handlePhotoUpload(files: FileList | null) {
@@ -382,6 +406,20 @@ export default function ProfileEditClient({ initialSetup = false }: { initialSet
                     className="mt-1 w-full rounded-xl border border-border-subtle bg-bg-surface px-3 py-2 text-sm"
                   />
                 </label>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={shareLocation}
+                  className="rounded-xl border border-border-subtle px-3 py-2 text-xs text-text-primary"
+                >
+                  Use my location
+                </button>
+                <p className="text-xs text-text-muted">
+                  {latitude !== null && longitude !== null
+                    ? 'Location is ready. Other members will see distance, not your exact point.'
+                    : 'Share a location so members can see how far away you are.'}
+                </p>
               </div>
               <label className="block text-xs text-text-muted">
                 Pronouns

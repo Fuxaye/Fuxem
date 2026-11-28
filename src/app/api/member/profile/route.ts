@@ -5,6 +5,12 @@ import { MESSAGES } from '@/lib/constants'
 import { getMemberMediaPolicy } from '@/lib/member-media-policy'
 import prisma from '@/lib/prisma'
 
+function readCoordinate(value: unknown): number | null | undefined {
+  if (value === null) return null
+  if (typeof value !== 'number' || !Number.isFinite(value)) return undefined
+  return value
+}
+
 function normalizeString(value: unknown): string | null {
   if (typeof value !== 'string') {
     return null
@@ -60,6 +66,8 @@ async function buildProfileResponse(userId: string) {
           city: true,
           state: true,
           country: true,
+          latitude: true,
+          longitude: true,
           gender: true,
           genderOther: true,
           sexualOrientation: true,
@@ -100,6 +108,8 @@ async function buildProfileResponse(userId: string) {
       city: user.profile?.city || '',
       state: user.profile?.state || '',
       country: user.profile?.country || '',
+      latitude: user.profile?.latitude ?? null,
+      longitude: user.profile?.longitude ?? null,
       gender: user.profile?.gender || '',
       genderOther: user.profile?.genderOther || '',
       pronouns: user.profile?.pronouns || '',
@@ -178,6 +188,8 @@ export async function PATCH(request: NextRequest) {
             city: true,
             state: true,
             country: true,
+            latitude: true,
+            longitude: true,
             gender: true,
             genderOther: true,
             sexualOrientation: true,
@@ -203,6 +215,8 @@ export async function PATCH(request: NextRequest) {
     const incomingDisplayName = normalizeString(body.displayName)
     const nextDisplayName = incomingDisplayName ?? undefined
 
+    const nextLatitude = readCoordinate(body.latitude) ?? user.profile?.latitude ?? null
+    const nextLongitude = readCoordinate(body.longitude) ?? user.profile?.longitude ?? null
     const nextCity = normalizeString(body.city) ?? user.profile?.city ?? ''
     const nextState = normalizeString(body.state) ?? user.profile?.state ?? ''
     const nextCountry = normalizeString(body.country) ?? user.profile?.country ?? ''
@@ -259,6 +273,8 @@ export async function PATCH(request: NextRequest) {
           city: nextCity,
           state: nextState,
           country: nextCountry,
+          latitude: nextLatitude,
+          longitude: nextLongitude,
           location,
           gender: nextGender,
           genderOther: nextGenderOther,
@@ -278,6 +294,8 @@ export async function PATCH(request: NextRequest) {
           city: nextCity,
           state: nextState,
           country: nextCountry,
+          latitude: nextLatitude,
+          longitude: nextLongitude,
           location,
           gender: nextGender,
           genderOther: nextGenderOther,

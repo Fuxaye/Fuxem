@@ -163,6 +163,8 @@ export interface MemberProfileResponse {
     city: string
     state: string
     country: string
+    latitude: number | null
+    longitude: number | null
     gender: string
     genderOther: string
     pronouns: string
@@ -218,6 +220,8 @@ export interface UpdateMemberProfileInput {
   city: string
   state?: string
   country?: string
+  latitude?: number | null
+  longitude?: number | null
   gender: string
   genderOther?: string
   pronouns?: string
